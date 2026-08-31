@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudforge-cicd
+  namespace: cloudforge
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: cloudforge-cicd
+
+  template:
+    metadata:
+      labels:
+        app: cloudforge-cicd
+
+    spec:
+      containers:
+        - name: cloudforge-cicd
+          image: bongani92/cloudforge-cicd:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
